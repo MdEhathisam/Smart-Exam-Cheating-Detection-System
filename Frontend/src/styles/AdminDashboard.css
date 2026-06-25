@@ -1,0 +1,519 @@
+:root {
+  --admin-bg: #f5f7fa;
+  --admin-card: #ffffff;
+  --admin-navy: #1a2332;
+  --admin-navy-2: #0f1419;
+  --admin-brand: #4a8cff;
+  --admin-text: #1e293b;
+  --admin-muted: #64748b;
+  --admin-border: #e2e8f0;
+  --admin-white: #ffffff;
+}
+
+.admin-dashboard {
+  min-height: 100vh;
+  background: var(--admin-bg);
+  color: var(--admin-text);
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 14px;
+}
+
+.admin-dashboard button {
+  font-family: inherit;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 28px 14px;
+  background: linear-gradient(90deg, var(--admin-navy), var(--admin-navy-2));
+  border-bottom: 3px solid var(--admin-brand);
+}
+
+.admin-logo {
+  margin: 0;
+  color: var(--admin-brand);
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.admin-subtitle {
+  margin: 5px 0 0;
+  color: #f0f3f9;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  font-size: 0.78rem;
+}
+
+.admin-header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.admin-user {
+  color: var(--admin-white);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.admin-logout-btn {
+  border: 0;
+  border-radius: 8px;
+  background: #ff4f4f;
+  color: #fff;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.admin-logout-btn:hover {
+  filter: brightness(0.96);
+  transform: translateY(-1px);
+}
+
+.admin-main {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: calc(100vh - 92px);
+}
+
+.admin-nav {
+  background: #f8f9fb;
+  border-right: 1px solid #e2e8f0;
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.nav-item {
+  width: 100%;
+  border: 0;
+  border-left: 4px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #64748b;
+  text-align: left;
+  padding: 11px 20px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.nav-item svg {
+  font-size: 0.95rem;
+}
+
+.nav-item:hover {
+  background: #eff3f8;
+  color: #475569;
+}
+
+.nav-item.active {
+  border-left-color: var(--admin-brand);
+  background: #e6f0ff;
+  color: var(--admin-brand);
+  font-weight: 700;
+}
+
+.admin-content {
+  padding: 30px 28px;
+  overflow: auto;
+}
+
+.admin-section-content {
+  max-width: 1040px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 24px 28px;
+  display: grid;
+  gap: 18px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #cbd5e1;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.6vw, 1.55rem);
+  color: #1e293b;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.refresh-btn,
+.add-btn,
+.reset-btn,
+.export-btn,
+.generate-btn,
+.save-config-btn,
+.security-action-btn,
+.action-btn,
+.view-btn,
+.bank-action-btn {
+  border: 0;
+  border-radius: 7px;
+  background: #4a85ef;
+  color: #fff;
+  font-size: 0.96rem;
+  font-weight: 700;
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.refresh-btn:hover,
+.add-btn:hover,
+.reset-btn:hover,
+.export-btn:hover,
+.generate-btn:hover,
+.save-config-btn:hover,
+.security-action-btn:hover,
+.action-btn:hover,
+.view-btn:hover,
+.bank-action-btn:hover {
+  filter: brightness(0.93);
+}
+
+.alerts-panel,
+.exams-panel,
+.management-panel,
+.config-panel,
+.analytics-card,
+.health-panel,
+.security-panel,
+.uploaded-banks-section,
+.report-options {
+  background: #ebf4ff;
+  border: 1px solid #d1e3f8;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.alerts-panel h3,
+.exams-panel h3,
+.management-panel h3,
+.config-panel h3,
+.analytics-card h3,
+.health-panel h3,
+.security-panel h3,
+.uploaded-banks-section h3,
+.report-options h3 {
+  margin: 0 0 10px;
+  color: #1e40af;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.alerts-list,
+.exams-grid,
+.management-container,
+.analytics-container,
+.system-health-container,
+.security-container,
+.banks-list,
+.report-filters {
+  display: grid;
+  gap: 10px;
+}
+
+.exams-grid,
+.management-container,
+.analytics-container,
+.system-health-container,
+.security-container {
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+}
+
+.alert-item {
+  background: #ffffff;
+  border-radius: 9px;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  border-left: 4px solid #cbd5e1;
+}
+
+.alert-high {
+  border-left-color: #dc2626;
+}
+
+.alert-medium {
+  border-left-color: #f97316;
+}
+
+.alert-low {
+  border-left-color: #10b981;
+}
+
+.alert-icon {
+  font-size: 1rem;
+}
+
+.alert-message {
+  margin: 0;
+  color: #122946;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.alert-timestamp {
+  margin-top: 6px;
+  display: block;
+  color: var(--admin-muted);
+  font-size: 0.75rem;
+}
+
+.severity-badge {
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.severity-badge.high {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.severity-badge.medium {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.severity-badge.low {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.exam-card,
+.management-panel,
+.analytics-card,
+.health-panel,
+.security-panel,
+.bank-item {
+  background: #ffffff;
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.exam-header,
+.exam-footer,
+.bank-actions,
+.service-item,
+.metric,
+.resource,
+.compliance-item,
+.setting-group,
+.audit-entry,
+.log-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.exam-stats,
+.logs-list,
+.audit-log,
+.roles-list,
+.management-list {
+  display: grid;
+  gap: 8px;
+}
+
+.compact-list {
+  margin-top: 12px;
+}
+
+.inline-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.status-badge {
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 10px;
+}
+
+.status-badge.ongoing {
+  background: #22c55e;
+}
+
+.status-badge.completed {
+  background: #64748b;
+}
+
+.label,
+.panel-description,
+.description,
+.audit-time,
+.audit-ip,
+.file-size,
+.threshold-value,
+.log-entry time {
+  color: var(--admin-muted);
+}
+
+.value.active,
+.status-indicator.operational,
+.compliant,
+.log-level.info {
+  color: #0e9f6e;
+  font-weight: 600;
+}
+
+.value.flagged,
+.log-level.warning {
+  color: #d97706;
+  font-weight: 600;
+}
+
+.log-level {
+  font-size: 0.78rem;
+  letter-spacing: 0.6px;
+}
+
+.rule-item,
+.security-feature,
+.access-item,
+.format-item,
+.resource {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.rule-slider,
+.setting-select,
+.report-filters select {
+  width: 100%;
+  border: 1px solid #ccd5e2;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #fff;
+  color: #213a61;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #d5ddea;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}
+
+@media (max-width: 1100px) {
+  .admin-main {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-nav {
+    border-right: 0;
+    border-bottom: 1px solid #d6dde7;
+    padding: 8px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 8px;
+  }
+
+  .nav-item,
+  .nav-item.active {
+    border-left: 0;
+    border-radius: 8px;
+  }
+
+  .admin-content {
+    padding: 16px;
+  }
+
+  .admin-section-content {
+    max-width: 100%;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .admin-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .admin-header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .section-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .alert-item {
+    grid-template-columns: auto 1fr;
+    row-gap: 8px;
+  }
+
+  .severity-badge {
+    grid-column: 1 / -1;
+    justify-self: flex-start;
+  }
+}
+
+/* Real-time streaming animations - optimized for 30 FPS */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Frame Capture Test</title>
+    <style>
+        body { font-family: monospace; padding: 20px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+        #output { background: #f0f0f0; padding: 10px; margin-top: 20px; max-height: 400px; overflow-y: auto; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Frame Capture Test</h1>
+    <button onclick="testCapture()">Test Frame Capture</button>
+    <button onclick="clearOutput()">Clear</button>
+    
+    <div id="output"></div>
+    <video id="video" autoplay style="display:none;"></video>
+    <canvas id="canvas" style="display:none;"></canvas>
+
+    <script>
+        const output = document.getElementById('output');
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+
+        function log(msg, isError = false) {
+            const line = document.createElement('div');
+            line.textContent = msg;
+            line.className = isError ? 'error' : 'success';
+            output.appendChild(line);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function clearOutput() {
+            output.innerHTML = '';
+        }
+
+        async function testCapture() {
+            try {
+                log('📸 Starting capture test...');
+                
+                // Get camera
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video.srcObject = stream;
+                
+                await new Promise(r => setTimeout(r, 500));
+                
+                log('✅ Camera accessed');
+                
+                // Test frame capture
+                canvas.width = 640;
+                canvas.height = 360;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(video, 0, 0, 640, 360);
+                
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+                log(`✅ Frame captured: ${dataUrl.length} bytes`);
+                log(`   Starts with: ${dataUrl.substring(0, 50)}...`);
+                
+                // Extract base64
+                const base64 = dataUrl.split(',')[1];
+                log(`✅ Base64 extracted: ${base64.length} bytes`);
+                log(`   Starts with: ${base64.substring(0, 50)}...`);
+                
+                // Verify it's valid base64
+                try {
+                    const binaryString = atob(base64);
+                    log(`✅ Valid base64: ${binaryString.length} bytes`);
+                    
+                    // Check if it looks like JPEG
+                    const bytes = new Uint8Array(binaryString.length);
+                    for (let i = 0; i < binaryString.length; i++) {
+                        bytes[i] = binaryString.charCodeAt(i);
+                    }
+                    
+                    if (bytes[0] === 0xFF && bytes[1] === 0xD8) {
+                        log('✅ Valid JPEG file (starts with FFD8)');
+                    } else {
+                        const hex0 = bytes[0].toString(16).padStart(2, '0').toUpperCase();
+                        const hex1 = bytes[1].toString(16).padStart(2, '0').toUpperCase();
+                        log(`⚠️ Doesn't look like JPEG (starts with ${hex0}${hex1})`);
+                    }
+                } catch (e) {
+                    log(`❌ Base64 decode error: ${e.message}`, true);
+                }
+                
+                // Stop stream
+                stream.getTracks().forEach(t => t.stop());
+                log('✅ Test complete!');
+                
+            } catch (e) {
+                log(`❌ Error: ${e.message}`, true);
+            }
+        }
+    </script>
+</body>
+</html>
